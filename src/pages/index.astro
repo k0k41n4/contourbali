@@ -1,11 +1,275 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const waNumber = "6281234567890"; // Ganti ke nomor WA ContourBali
+
+const pricingPlans = [
+  {
+    title: "Airport Transfer",
+    price: "IDR 500K",
+    usd: "~$32 USD",
+    unit: "per car / one-way",
+    desc: "Seamless pickup or drop-off at Ngurah Rai Airport (DPS) with flight tracking and a personalized name sign.",
+    features: ["Flight delay monitoring", "Meet & greet with name sign", "Bottled water & AC private car", "Fuel & airport parking included"],
+    popular: false,
+    serviceValue: "Airport Transfer (IDR 500K)",
+    link: "/airport-transfer"
+  },
+  {
+    title: "Full-Day Charter",
+    price: "IDR 1.500K",
+    usd: "~$95 USD",
+    unit: "per car / 10 hours",
+    desc: "Curated island exploration at your own pace with a dedicated, English-speaking local driver.",
+    features: ["Up to 10 hours flexible duration", "Private AC vehicle + driver", "Fuel, tolls & parking included", "Custom itinerary assistance"],
+    popular: true,
+    serviceValue: "Full-Day Private Charter (IDR 1.500K)",
+    link: "/private-charter"
+  },
+  {
+    title: "Half-Day Charter",
+    price: "IDR 850K",
+    usd: "~$55 USD",
+    unit: "per car / 5 hours",
+    desc: "Ideal for sunset trips to Uluwatu, fine dining transfers, or moving between villas with curated stops.",
+    features: ["Up to 5 hours duration", "Private AC vehicle + driver", "Fuel & parking included", "Zero hidden fees"],
+    popular: false,
+    serviceValue: "Half-Day Private Charter (IDR 850K)",
+    link: "/private-charter"
+  }
+];
+
+const faqs = [
+  {
+    q: "Are fuel, tolls, and parking fees included in your rates?",
+    a: "Yes. All quoted rates for our airport transfers and private charters include fuel, standard parking fees, and a dedicated English-speaking driver. No surprise add-ons."
+  },
+  {
+    q: "How do I pay for my booking?",
+    a: "No upfront deposit is required for standard transfers and daily charters. You can pay directly to your driver after your trip in IDR cash or via bank transfer."
+  },
+  {
+    q: "What if my flight to Ngurah Rai (DPS) is delayed?",
+    a: "We monitor your flight number in real time. Your driver will adjust the pickup time automatically at no extra charge."
+  },
+  {
+    q: "Can ContourBali handle large corporate groups, weddings, or MICE events?",
+    a: "Yes. We provide multi-vehicle fleet coordination (MPVs, Innova Reborn, HiAce, and luxury vans) with dedicated on-ground dispatch for retreats, conferences, and corporate events."
+  }
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="ContourBali — Private Driver, Airport Transfer & MICE Transport in Bali"
+  description="Curated private drivers, Ngurah Rai airport transfers, full-day charters, and corporate MICE transport in Bali. Fixed rates, zero hidden fees."
+>
+  <!-- Hero Section + Quick-Quote Widget -->
+  <section class="relative bg-slate-950 text-white py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(16,185,129,0.18),_transparent_50%)] pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold tracking-wider uppercase">
+          Boutique Travel &bull; Private Transport &bull; MICE
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Seamless Private Transport Across <span class="text-emerald-400">Bali</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-xl leading-relaxed">
+          From Ngurah Rai airport pickups and tailored full-day charters to multi-vehicle corporate MICE logistics. Transparent fixed rates, zero haggling.
+        </p>
+        <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-300 pt-1">
+          <span class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Instant WA Concierge</span>
+          <span class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> All-Inclusive Fixed Rates</span>
+          <span class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> English-Speaking Drivers</span>
+        </div>
+      </div>
+
+      <!-- Quick Quote Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-white text-slate-900 rounded-2xl p-6 shadow-2xl border border-slate-200/80">
+          <h2 class="text-lg font-bold tracking-tight mb-1">Request Availability & Rate</h2>
+          <p class="text-xs text-slate-500 mb-5">Direct WhatsApp confirmation in minutes.</p>
+
+          <form id="wa-quote-form" class="space-y-4">
+            <div>
+              <label for="service" class="block text-xs font-semibold text-slate-700 mb-1">Service Type</label>
+              <select id="service" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="Airport Transfer">Airport Transfer (One-Way)</option>
+                <option value="Full-Day Charter (10 Hours)" selected>Full-Day Private Charter (10 Hours)</option>
+                <option value="Half-Day Charter (5 Hours)">Half-Day Private Charter (5 Hours)</option>
+                <option value="Groups & MICE Transport">Groups / Corporate / MICE Transport</option>
+              </select>
+            </div>
+            <div>
+              <label for="pickup" class="block text-xs font-semibold text-slate-700 mb-1">Pickup Area / Hotel</label>
+              <input type="text" id="pickup" required placeholder="e.g. Ubud, Canggu, Nusa Dua, or DPS Airport" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="date" class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+                <input type="date" id="date" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="pax" class="block text-xs font-semibold text-slate-700 mb-1">Passengers</label>
+                <select id="pax" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  <option value="1-2">1–2 Pax</option>
+                  <option value="3-4" selected>3–4 Pax</option>
+                  <option value="5-6">5–6 Pax</option>
+                  <option value="7+">7+ Pax (Group / MICE)</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="w-full bg-slate-900 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm transition-colors shadow-sm cursor-pointer">
+              Check Availability on WhatsApp &rarr;
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & Services Section -->
+  <section id="pricing" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <h2 class="text-3xl font-bold tracking-tight text-slate-900">Transparent Service Rates</h2>
+      <p class="mt-2 text-slate-600 text-sm sm:text-base">All rates are per private vehicle, inclusive of fuel, parking, and driver.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {pricingPlans.map((plan) => (
+        <div class={`rounded-2xl p-6 flex flex-col justify-between border ${plan.popular ? 'bg-slate-900 text-white border-emerald-500 shadow-xl ring-1 ring-emerald-500/40' : 'bg-white text-slate-900 border-slate-200 shadow-sm'}`}>
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-bold">{plan.title}</h3>
+              {plan.popular && (
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">
+                  Most Popular
+                </span>
+              )}
+            </div>
+            <div class="mb-1">
+              <span class="text-3xl font-extrabold">{plan.price}</span>
+              <span class={`text-xs ml-1.5 font-medium ${plan.popular ? 'text-amber-300' : 'text-amber-600'}`}>{plan.usd}</span>
+            </div>
+            <p class={`text-xs mb-4 ${plan.popular ? 'text-slate-400' : 'text-slate-500'}`}>{plan.unit}</p>
+            <p class={`text-sm mb-5 leading-relaxed ${plan.popular ? 'text-slate-300' : 'text-slate-600'}`}>{plan.desc}</p>
+            <ul class="space-y-2.5 text-sm mb-6">
+              {plan.features.map((feat) => (
+                <li class="flex items-center gap-2">
+                  <span class="text-emerald-500 font-bold">✓</span>
+                  <span class={plan.popular ? 'text-slate-200' : 'text-slate-700'}>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <a
+              href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Hi ContourBali! I'd like to book: ${plan.serviceValue}.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class={`block w-full text-center font-semibold py-2.5 rounded-xl text-sm transition-colors ${plan.popular ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950' : 'bg-slate-900 hover:bg-emerald-700 text-white'}`}
+            >
+              Book via WhatsApp
+            </a>
+            <a
+              href={plan.link}
+              class={`block w-full text-center text-xs font-medium py-1.5 transition-colors ${plan.popular ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-900'}`}
+            >
+              View Service Details &rarr;
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Groups & MICE Section -->
+  <section id="mice" class="py-16 bg-slate-900 text-white px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Corporate & Event Logistics</span>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Groups, Retreats & MICE Transport</h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          Organizing a company offsite, conference, wedding, or private retreat in Bali? ContourBali coordinates multi-vehicle fleets (Innova Reborn, Toyota HiAce, and luxury vans) with scheduled manifests and a single point of contact.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a
+            href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to request a custom quote for Group / MICE transport in Bali.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-5 py-3 rounded-xl text-sm transition-colors"
+          >
+            <span>Request Custom Quote</span>
+            <span class="text-amber-300">&rarr;</span>
+          </a>
+          <a
+            href="/mice-group-transport"
+            class="inline-flex items-center gap-2 border border-slate-600 hover:border-slate-400 text-slate-200 font-semibold px-5 py-3 rounded-xl text-sm transition-colors"
+          >
+            Learn More
+          </a>
+        </div>
+      </div>
+      <div class="lg:col-span-5 grid grid-cols-2 gap-4 text-sm">
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5">
+          <p class="font-bold text-white mb-1">Dedicated Dispatch</p>
+          <p class="text-slate-400 text-xs">Single WhatsApp coordinator for all drivers and schedules.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5">
+          <p class="font-bold text-white mb-1">Flight Manifests</p>
+          <p class="text-slate-400 text-xs">Batch airport arrivals tracked and grouped seamlessly.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5">
+          <p class="font-bold text-white mb-1">Multi-Vehicle Fleet</p>
+          <p class="text-slate-400 text-xs">Consistent vehicle standards across 5 to 100+ guests.</p>
+        </div>
+        <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5">
+          <p class="font-bold text-white mb-1">Corporate Invoicing</p>
+          <p class="text-slate-400 text-xs">Clean itemized billing for companies and event agencies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (SEO Friendly) -->
+  <section id="faq" class="py-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center mb-10">
+      <h2 class="text-3xl font-bold tracking-tight text-slate-900">Frequently Asked Questions</h2>
+    </div>
+    <div class="space-y-4">
+      {faqs.map((item) => (
+        <details class="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+          <summary class="flex items-center justify-between font-semibold text-slate-900 cursor-pointer list-none">
+            <span>{item.q}</span>
+            <span class="text-emerald-600 text-xl font-bold group-open:rotate-45 transition-transform">+</span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script define:vars={{ waNumber }}>
+    const form = document.getElementById('wa-quote-form');
+    const dateInput = document.getElementById('date');
+    if (dateInput) {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dateInput.value = tomorrow.toISOString().split('T')[0];
+    }
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const service = document.getElementById('service').value;
+        const pickup = document.getElementById('pickup').value.trim();
+        const date = document.getElementById('date').value;
+        const pax = document.getElementById('pax').value;
+        const message = `Hi ContourBali! I'd like to check availability:\n• Service: ${service}\n• Pickup: ${pickup}\n• Date: ${date}\n• Passengers: ${pax} pax`;
+        window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+      });
+    }
+  </script>
 </Layout>

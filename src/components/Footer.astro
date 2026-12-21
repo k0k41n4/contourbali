@@ -1,0 +1,119 @@
+---
+const currentYear = new Date().getFullYear();
+const waNumber = "6281234567890"; // Ganti ke nomor WA ContourBali
+const waMessage = encodeURIComponent("Hi ContourBali! I'd like to inquire about private transport / MICE services in Bali.");
+---
+
+<footer class="relative bg-slate-950 text-slate-300 pt-14 pb-28 md:pb-12 overflow-hidden">
+  <!-- Accent Top Bar matching ContourBali Logo (Yellow -> Orange -> Emerald) -->
+  <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-500 animate=gradient-bar"></div>
+
+  <!-- Subtle Ambient Glow (Pure CSS, Zero Load) -->
+  <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-emerald-600/10 blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
+      
+      <!-- Brand Column -->
+      <div class="md:col-span-5 space-y-4">
+        <a href="/" class="inline-flex items-center gap-3 group">
+          <div class="bg-white p-1.5 rounded-xl shadow-sm transition-transform duration-300 group-hover:rotate-3 group-hover:scale-105">
+            <img
+              src="/logo.webp"
+              alt="ContourBali Logo"
+              class="h-10 w-10 object-contain"
+            />
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="font-extrabold text-2xl tracking-tight text-white">
+              Contour<span class="text-emerald-400">Bali</span>
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-400 mt-1">
+              Private Travel & Transport
+            </span>
+          </div>
+        </a>
+        <p class="text-sm leading-relaxed text-slate-400 max-w-sm">
+          Curated private drivers, airport transfers, and corporate MICE transport across Bali. Transparent fixed rates, zero hidden fees, direct local concierge.
+        </p>
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>Available 24/7 via WhatsApp</span>
+        </div>
+      </div>
+
+      <!-- Services / Links -->
+      <div class="md:col-span-3">
+        <h3 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Services</h3>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="#pricing" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <span class="text-amber-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
+              <span>Airport Transfers</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pricing" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <span class="text-amber-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
+              <span>Private Charters</span>
+            </a>
+          </li>
+          <li>
+            <a href="#fleet" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <span class="text-amber-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
+              <span>Our Fleet</span>
+            </a>
+          </li>
+          <li>
+            <a href="#mice" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <span class="text-amber-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
+              <span>Groups & MICE</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Direct Contact -->
+      <div class="md:col-span-4">
+        <h3 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Direct Concierge</h3>
+        <ul class="space-y-3 text-sm text-slate-400">
+          <li>South Kuta, Badung, Bali, Indonesia</li>
+          <li>Serving Ngurah Rai (DPS), Canggu, Seminyak, Ubud, Uluwatu & Nusa Dua</li>
+          <li class="pt-1">
+            <a
+              href={`https://wa.me/${waNumber}?text=${waMessage}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+            >
+              <span>WhatsApp: +62 812-3456-7890</span>
+              <span class="text-amber-300">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>&copy; {currentYear} ContourBali. All rights reserved.</p>
+      <p class="tracking-wide">Private Travel &bull; Island Transfers &bull; MICE Transport</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Mobile Bottom Bar -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+  <a
+    href={`https://wa.me/${waNumber}?text=${waMessage}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="flex items-center justify-center gap-2 w-full bg-slate-900 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition-colors"
+  >
+    <span>Book Private Transport on WA</span>
+    <span class="text-amber-400">&rarr;</span>
+  </a>
+</div>

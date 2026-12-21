@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+const waNumber = "6281234567890"; // Ganti ke nomor WA ContourBali
+
+const zones = [
+  { area: "Kuta, Legian, Jimbaran, Nusa Dua", time: "20–35 mins", price: "IDR 500K", usd: "~$32 USD" },
+  { area: "Seminyak, Kerobokan, Sanur", time: "35–50 mins", price: "IDR 500K", usd: "~$32 USD" },
+  { area: "Canggu, Uluwatu, Ungasan", time: "45–75 mins", price: "IDR 550K", usd: "~$35 USD" },
+  { area: "Ubud Center", time: "75–95 mins", price: "IDR 650K", usd: "~$42 USD" }
+];
+---
+
+<Layout
+  title="Private Bali Airport Transfer (DPS) | Fixed Price | ContourBali"
+  description="Reliable private pickup and drop-off at Ngurah Rai International Airport (DPS). Flight tracking, meet & greet with name sign, zero hidden fees."
+>
+  <section class="bg-slate-950 text-white py-16 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto text-center space-y-5">
+      <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Ngurah Rai Airport (DPS)</span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Private Bali Airport Transfer</h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        Step off your flight directly into a cool, private AC vehicle. Skip the taxi queues and haggling—your English-speaking driver waits at arrivals with a personalized name sign.
+      </p>
+      <a
+        href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to book an Airport Transfer (DPS).")}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
+      >
+        <span>Book Airport Transfer on WA</span>
+        <span class="text-amber-300">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="py-16 px-4 sm:px-6 max-w-4xl mx-auto space-y-12">
+    <!-- Included Perks -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="font-bold text-slate-900 mb-1">Real-Time Flight Tracking</p>
+        <p class="text-sm text-slate-600">Flight delayed? We adjust your pickup automatically at zero extra cost.</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="font-bold text-slate-900 mb-1">All-Inclusive Rate</p>
+        <p class="text-sm text-slate-600">Price covers private car, driver, fuel, toll road, and airport parking.</p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <p class="font-bold text-slate-900 mb-1">Pay Upon Arrival</p>
+        <p class="text-sm text-slate-600">No upfront deposit needed. Pay your driver directly after reaching your hotel.</p>
+      </div>
+    </div>
+
+    <!-- Zone Pricing Table -->
+    <div>
+      <h2 class="text-2xl font-bold text-slate-900 mb-4">Fixed Transfer Rates by Area</h2>
+      <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <th class="py-3.5 px-5 font-semibold">Destination Area</th>
+              <th class="py-3.5 px-5 font-semibold">Est. Drive Time</th>
+              <th class="py-3.5 px-5 font-semibold">Fixed Rate (Per Car)</th>
+              <th class="py-3.5 px-5 font-semibold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {zones.map((z) => (
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="py-4 px-5 font-medium text-slate-900">{z.area}</td>
+                <td class="py-4 px-5 text-slate-500">{z.time}</td>
+                <td class="py-4 px-5">
+                  <span class="font-bold text-slate-900">{z.price}</span>
+                  <span class="text-xs text-amber-600 font-medium ml-1">{z.usd}</span>
+                </td>
+                <td class="py-4 px-5 text-right">
+                  <a
+                    href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Hi ContourBali! I'd like to book an Airport Transfer to ${z.area} (${z.price}).`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-emerald-700 hover:text-emerald-800 font-semibold text-xs"
+                  >
+                    Book &rarr;
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-500 mt-3">*Standard MPV fits up to 4 passengers with luggage. Traveling with a group? Ask us for Innova Reborn or Toyota HiAce rates.</p>
+    </div>
+  </section>
+</Layout>
