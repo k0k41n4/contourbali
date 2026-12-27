@@ -6,10 +6,11 @@ const waMessage = encodeURIComponent("Hi ContourBali! I'd like to inquire about 
 
 <footer class="relative bg-slate-950 text-slate-300 pt-14 pb-28 md:pb-12 overflow-hidden">
   <!-- Accent Top Bar matching ContourBali Logo (Yellow -> Orange -> Emerald) -->
-  <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-500 animate=gradient-bar"></div>
+  <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-500 animate-gradient-bar"></div>
 
   <!-- Subtle Ambient Glow (Pure CSS, Zero Load) -->
-  <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-emerald-600/10 blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-orange-500/10 blur-3xl pointer-events-none"></div>
+  <div class="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-emerald-600/10 blur-3xl pointer-events-none"></div>
 
   <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
@@ -45,32 +46,32 @@ const waMessage = encodeURIComponent("Hi ContourBali! I'd like to inquire about 
         </div>
       </div>
 
-      <!-- Services / Links -->
+      <!-- Services / Links (Updated to real pages) -->
       <div class="md:col-span-3">
         <h3 class="text-xs font-bold text-white uppercase tracking-widest mb-4">Services</h3>
         <ul class="space-y-2.5 text-sm">
           <li>
-            <a href="#pricing" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
-              <span class="text-amber-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
+            <a href="/airport-transfer" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <span class="text-orange-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
               <span>Airport Transfers</span>
             </a>
           </li>
           <li>
-            <a href="#pricing" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
-              <span class="text-amber-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
+            <a href="/private-charter" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <span class="text-orange-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
               <span>Private Charters</span>
             </a>
           </li>
           <li>
-            <a href="#fleet" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
-              <span class="text-amber-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
-              <span>Our Fleet</span>
+            <a href="/mice-group-transport" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <span class="text-orange-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
+              <span>Groups & MICE</span>
             </a>
           </li>
           <li>
-            <a href="#mice" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
-              <span class="text-amber-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
-              <span>Groups & MICE</span>
+            <a href="/#pricing" class="group inline-flex items-center gap-1.5 hover:text-white transition-colors">
+              <span class="text-orange-400 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all duration-200">&rsaquo;</span>
+              <span>Fixed Rates</span>
             </a>
           </li>
         </ul>
@@ -87,10 +88,10 @@ const waMessage = encodeURIComponent("Hi ContourBali! I'd like to inquire about 
               href={`https://wa.me/${waNumber}?text=${waMessage}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2.5 rounded-xl transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
+              class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-4 py-2.5 rounded-full transition-all duration-200 hover:-translate-y-0.5 shadow-md"
             >
               <span>WhatsApp: +62 812-3456-7890</span>
-              <span class="text-amber-300">&rarr;</span>
+              <span>&rarr;</span>
             </a>
           </li>
         </ul>
@@ -111,9 +112,9 @@ const waMessage = encodeURIComponent("Hi ContourBali! I'd like to inquire about 
     href={`https://wa.me/${waNumber}?text=${waMessage}`}
     target="_blank"
     rel="noopener noreferrer"
-    class="flex items-center justify-center gap-2 w-full bg-slate-900 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition-colors"
+    class="flex items-center justify-center gap-2 w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-full text-sm shadow-sm transition-colors"
   >
-    <span>Book Private Transport on WA</span>
-    <span class="text-amber-400">&rarr;</span>
+    <span>Book Private Transport</span>
+    <span>&rarr;</span>
   </a>
 </div>
