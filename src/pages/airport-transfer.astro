@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 const waNumber = "6281234567890"; // Ganti ke nomor WA ContourBali
 
+const heroImage = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80";
+
 const zones = [
   { area: "Kuta, Legian, Jimbaran, Nusa Dua", time: "20–35 mins", price: "IDR 500K", usd: "~$32 USD" },
   { area: "Seminyak, Kerobokan, Sanur", time: "35–50 mins", price: "IDR 500K", usd: "~$32 USD" },
@@ -14,45 +16,64 @@ const zones = [
   title="Private Bali Airport Transfer (DPS) | Fixed Price | ContourBali"
   description="Reliable private pickup and drop-off at Ngurah Rai International Airport (DPS). Flight tracking, meet & greet with name sign, zero hidden fees."
 >
-  <section class="bg-slate-950 text-white py-16 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto text-center space-y-5">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Ngurah Rai Airport (DPS)</span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Private Bali Airport Transfer</h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+  <!-- Photo Hero -->
+  <section class="relative bg-slate-950 text-white py-20 sm:py-24 px-4 sm:px-6 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-cover bg-center opacity-35"
+      style={`background-image: url('${heroImage}');`}
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/60 to-slate-950/90"></div>
+
+    <div class="max-w-4xl mx-auto text-center space-y-5 relative z-10 animate-fade-up">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-widest text-amber-300">
+        Ngurah Rai Airport (DPS)
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+        Private Bali <span class="text-orange-400">Airport Transfer</span>
+      </h1>
+      <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Step off your flight directly into a cool, private AC vehicle. Skip the taxi queues and haggling—your English-speaking driver waits at arrivals with a personalized name sign.
       </p>
-      <a
-        href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to book an Airport Transfer (DPS).")}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
-      >
-        <span>Book Airport Transfer on WA</span>
-        <span class="text-amber-300">&rarr;</span>
-      </a>
+      <div class="pt-2">
+        <a
+          href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to book an Airport Transfer (DPS).")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-full text-sm transition-all shadow-lg hover:-translate-y-0.5"
+        >
+          <span>Book Airport Transfer</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <section class="py-16 px-4 sm:px-6 max-w-4xl mx-auto space-y-12">
     <!-- Included Perks -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 reveal">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-100 text-orange-600 font-bold text-xs mb-3">01</span>
         <p class="font-bold text-slate-900 mb-1">Real-Time Flight Tracking</p>
-        <p class="text-sm text-slate-600">Flight delayed? We adjust your pickup automatically at zero extra cost.</p>
+        <p class="text-sm text-slate-600 leading-relaxed">Flight delayed? We adjust your pickup automatically at zero extra cost.</p>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-100 text-orange-600 font-bold text-xs mb-3">02</span>
         <p class="font-bold text-slate-900 mb-1">All-Inclusive Rate</p>
-        <p class="text-sm text-slate-600">Price covers private car, driver, fuel, toll road, and airport parking.</p>
+        <p class="text-sm text-slate-600 leading-relaxed">Price covers private car, driver, fuel, toll road, and airport parking.</p>
       </div>
-      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-100 text-orange-600 font-bold text-xs mb-3">03</span>
         <p class="font-bold text-slate-900 mb-1">Pay Upon Arrival</p>
-        <p class="text-sm text-slate-600">No upfront deposit needed. Pay your driver directly after reaching your hotel.</p>
+        <p class="text-sm text-slate-600 leading-relaxed">No upfront deposit needed. Pay your driver directly after reaching your hotel.</p>
       </div>
     </div>
 
     <!-- Zone Pricing Table -->
-    <div>
-      <h2 class="text-2xl font-bold text-slate-900 mb-4">Fixed Transfer Rates by Area</h2>
+    <div class="reveal">
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-500">Zone Rates</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Fixed Transfer Rates by Area</h2>
+      </div>
       <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200 shadow-sm">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
@@ -65,19 +86,19 @@ const zones = [
           </thead>
           <tbody class="divide-y divide-slate-100">
             {zones.map((z) => (
-              <tr class="hover:bg-slate-50/80 transition-colors">
+              <tr class="hover:bg-orange-50/40 transition-colors">
                 <td class="py-4 px-5 font-medium text-slate-900">{z.area}</td>
                 <td class="py-4 px-5 text-slate-500">{z.time}</td>
                 <td class="py-4 px-5">
                   <span class="font-bold text-slate-900">{z.price}</span>
-                  <span class="text-xs text-amber-600 font-medium ml-1">{z.usd}</span>
+                  <span class="text-xs text-orange-600 font-medium ml-1">{z.usd}</span>
                 </td>
                 <td class="py-4 px-5 text-right">
                   <a
                     href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Hi ContourBali! I'd like to book an Airport Transfer to ${z.area} (${z.price}).`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="text-emerald-700 hover:text-emerald-800 font-semibold text-xs"
+                    class="inline-flex items-center gap-1 bg-slate-900 hover:bg-orange-500 text-white font-semibold px-3.5 py-1.5 rounded-full text-xs transition-colors"
                   >
                     Book &rarr;
                   </a>
