@@ -1,45 +1,108 @@
 ---
 import Layout from '../layouts/Layout.astro';
-const waNumber = "6281234567890";
+const waNumber = "6281234567890"; // Ganti ke nomor WA ContourBali
+
+const heroImage = "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1920&q=80";
+
+const services = [
+  {
+    num: "01",
+    title: "Batch Airport Transfers",
+    desc: "Grouped pickups from Ngurah Rai (DPS) aligned with guest flight arrivals, delays, and luggage volume."
+  },
+  {
+    num: "02",
+    title: "Venue & Gala Shuttles",
+    desc: "Scheduled standby fleets for conferences, beach clubs, dinners, and private villa events."
+  },
+  {
+    num: "03",
+    title: "Multi-Vehicle Fleet",
+    desc: "Consistent vehicle standards across Innova Reborn, Toyota HiAce, and luxury vans for 10 to 100+ guests."
+  },
+  {
+    num: "04",
+    title: "Corporate Invoicing",
+    desc: "Clean itemized billing and a single WhatsApp logistics coordinator for agencies and event planners."
+  }
+];
 ---
 
 <Layout
   title="Corporate, Group & MICE Transport in Bali | ContourBali"
   description="Reliable multi-vehicle fleet coordination for corporate retreats, conferences, weddings, and MICE events across Bali. Request a custom proposal."
 >
-  <section class="bg-slate-950 text-white py-16 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto text-center space-y-5">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Groups & MICE Logistics</span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Reliable Fleet Coordination for Bali Events</h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+  <!-- Photo Hero -->
+  <section class="relative bg-slate-950 text-white py-20 sm:py-24 px-4 sm:px-6 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-cover bg-center opacity-30"
+      style={`background-image: url('${heroImage}');`}
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/65 to-slate-950/90"></div>
+
+    <div class="max-w-4xl mx-auto text-center space-y-5 relative z-10 animate-fade-up">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-widest text-amber-300">
+        Groups & MICE Logistics
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+        Reliable Fleet Coordination for <span class="text-orange-400">Bali Events</span>
+      </h1>
+      <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         We handle airport arrival manifests, venue shuttles, and full-day excursions for corporate retreats, conferences, and group travel across Bali.
       </p>
-      <a
-        href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to discuss MICE / Group transport logistics in Bali.")}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
-      >
-        <span>Request Custom Proposal on WA</span>
-        <span class="text-amber-300">&rarr;</span>
-      </a>
+      <div class="pt-2">
+        <a
+          href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to discuss MICE / Group transport logistics in Bali.")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-full text-sm transition-all shadow-lg hover:-translate-y-0.5"
+        >
+          <span>Request Custom Proposal</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="py-16 px-4 sm:px-6 max-w-4xl mx-auto space-y-8 text-slate-700 leading-relaxed">
-    <div>
-      <h2 class="text-2xl font-bold text-slate-900 mb-3">Why Event Planners Choose ContourBali</h2>
-      <p>Coordinating transport for 10 to 100+ guests in Bali requires precise timing and clear communication. Instead of dealing with multiple independent drivers, you get one dedicated logistics coordinator overseeing every vehicle, route, and flight schedule.</p>
+  <!-- Content Section -->
+  <section class="py-16 px-4 sm:px-6 max-w-4xl mx-auto space-y-12">
+    <div class="reveal space-y-3">
+      <span class="text-xs font-bold uppercase tracking-widest text-orange-500">Single Point of Contact</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Why Event Planners Choose ContourBali</h2>
+      <p class="text-slate-600 leading-relaxed">
+        Coordinating transport for 10 to 100+ guests in Bali requires precise timing and clear communication. Instead of dealing with multiple independent drivers, you get one dedicated logistics coordinator overseeing every vehicle, route, and flight schedule.
+      </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="font-bold text-slate-900 mb-2">Batch Airport Transfers</h3>
-        <p class="text-sm text-slate-600">Grouped pickups from Ngurah Rai (DPS) aligned with guest flight arrivals and luggage volume.</p>
-      </div>
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="font-bold text-slate-900 mb-2">Venue & Gala Shuttles</h3>
-        <p class="text-sm text-slate-600">Scheduled standby fleets for conferences, beach clubs, dinners, and private villa events.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 reveal">
+      {services.map((item) => (
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-orange-100 text-orange-600 font-bold text-xs mb-3">
+            {item.num}
+          </span>
+          <h3 class="font-bold text-slate-900 mb-1.5">{item.title}</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom CTA Card -->
+    <div class="bg-slate-950 text-white rounded-3xl p-8 sm:p-10 text-center space-y-4 reveal relative overflow-hidden">
+      <div class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-orange-500/15 blur-3xl pointer-events-none"></div>
+      <h2 class="text-2xl sm:text-3xl font-bold relative z-10">Planning a Retreat or Conference?</h2>
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto relative z-10">
+        Send us your guest count, dates, and main venues. We’ll reply with a tailored fleet plan and transparent fixed quote.
+      </p>
+      <div class="pt-2 relative z-10">
+        <a
+          href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! Here are my event details for a MICE / Group transport quote:")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-full text-sm transition-all shadow-md"
+        >
+          <span>Chat Logistics Team on WA</span>
+          <span>&rarr;</span>
+        </a>
       </div>
     </div>
   </section>
