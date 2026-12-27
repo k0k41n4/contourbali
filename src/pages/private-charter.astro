@@ -2,21 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 const waNumber = "6281234567890"; // Ganti ke nomor WA ContourBali
 
+const heroImage = "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1920&q=80";
+
 const routes = [
   {
     title: "Uluwatu Sunset & Beaches",
     duration: "Half-Day or Full-Day",
-    stops: "Melasti / Padang Padang Beach, Uluwatu Temple cliffside views, Kecak Fire Dance & Jimbaran seafood dinner."
+    stops: "Melasti / Padang Padang Beach, Uluwatu Temple cliffside views, Kecak Fire Dance & Jimbaran seafood dinner.",
+    image: "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=800&q=80"
   },
   {
     title: "Ubud Culture & Rice Terraces",
     duration: "Full-Day (10 Hours)",
-    stops: "Tegalalang Rice Terrace, Tirta Empul water temple, Sacred Monkey Forest, and local coffee plantation."
+    stops: "Tegalalang Rice Terrace, Tirta Empul water temple, Sacred Monkey Forest, and local coffee plantation.",
+    image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80"
   },
   {
     title: "Canggu, Tanah Lot & Scenic Coast",
     duration: "Half-Day or Full-Day",
-    stops: "Boutique hopping in Canggu/Pererenan, coastal views at Tanah Lot Temple at sunset, and dinner transfer."
+    stops: "Boutique hopping in Canggu/Pererenan, coastal views at Tanah Lot Temple at sunset, and dinner transfer.",
+    image: "https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80"
   }
 ];
 ---
@@ -25,34 +30,47 @@ const routes = [
   title="Private Driver & Car Charter in Bali (Full & Half Day) | ContourBali"
   description="Hire a dedicated English-speaking private driver in Bali. Flexible 5-hour and 10-hour car charters with fuel and parking included."
 >
-  <section class="bg-slate-950 text-white py-16 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto text-center space-y-5">
-      <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Curated Island Travel</span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Private Driver & Car Charter</h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+  <!-- Photo Hero -->
+  <section class="relative bg-slate-950 text-white py-20 sm:py-24 px-4 sm:px-6 overflow-hidden">
+    <div
+      class="absolute inset-0 bg-cover bg-center opacity-35"
+      style={`background-image: url('${heroImage}');`}
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/60 to-slate-950/90"></div>
+
+    <div class="max-w-4xl mx-auto text-center space-y-5 relative z-10 animate-fade-up">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-bold uppercase tracking-widest text-amber-300">
+        Curated Island Travel
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+        Private Driver & <span class="text-orange-400">Car Charter</span>
+      </h1>
+      <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
         Explore Bali on your own schedule. Clean, air-conditioned vehicles paired with experienced local drivers who know the best routes, hidden spots, and scenic stops.
       </p>
-      <a
-        href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to book a Private Car Charter in Bali.")}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-full text-sm transition-colors"
-      >
-        <span>Book Private Driver on WA</span>
-        <span class="text-amber-300">&rarr;</span>
-      </a>
+      <div class="pt-2">
+        <a
+          href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to book a Private Car Charter in Bali.")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-full text-sm transition-all shadow-lg hover:-translate-y-0.5"
+        >
+          <span>Book Private Driver on WA</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section class="py-16 px-4 sm:px-6 max-w-4xl mx-auto space-y-12">
+  <section class="py-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-16">
     <!-- Charter Tiers -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+      <div class="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
         <div>
           <h2 class="text-xl font-bold text-slate-900">Half-Day Charter</h2>
-          <p class="text-3xl font-extrabold text-slate-900 mt-2">IDR 850K <span class="text-sm font-medium text-amber-600">~$55 USD</span></p>
-          <p class="text-xs text-slate-500 mb-4">Per private car / up to 5 hours</p>
-          <ul class="space-y-2 text-sm text-slate-700 mb-6">
+          <p class="text-3xl font-extrabold text-slate-900 mt-2">IDR 850K <span class="text-sm font-medium text-orange-600">~$55 USD</span></p>
+          <p class="text-xs text-slate-500 mb-5">Per private car / up to 5 hours</p>
+          <ul class="space-y-2.5 text-sm text-slate-700 mb-7">
             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Private AC car + English-speaking driver</li>
             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Fuel & standard parking included</li>
             <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Great for sunset trips or dinner transfers</li>
@@ -62,21 +80,21 @@ const routes = [
           href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to book the Half-Day Charter (5 Hours - IDR 850K).")}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="block text-center bg-slate-900 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition-colors"
+          class="block text-center bg-slate-900 hover:bg-orange-500 text-white font-semibold py-3 rounded-full text-sm transition-colors"
         >
           Book Half-Day Charter
         </a>
       </div>
 
-      <div class="bg-slate-900 text-white border border-emerald-500 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+      <div class="bg-slate-900 text-white border border-orange-500 rounded-2xl p-7 shadow-xl ring-1 ring-orange-500/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between">
             <h2 class="text-xl font-bold">Full-Day Charter</h2>
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">Best Value</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-orange-500 text-white">Best Value</span>
           </div>
           <p class="text-3xl font-extrabold mt-2">IDR 1.500K <span class="text-sm font-medium text-amber-300">~$95 USD</span></p>
-          <p class="text-xs text-slate-400 mb-4">Per private car / up to 10 hours</p>
-          <ul class="space-y-2 text-sm text-slate-200 mb-6">
+          <p class="text-xs text-slate-400 mb-5">Per private car / up to 10 hours</p>
+          <ul class="space-y-2.5 text-sm text-slate-200 mb-7">
             <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Private AC car + English-speaking driver</li>
             <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Fuel, tolls & standard parking included</li>
             <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Fully flexible custom itinerary</li>
@@ -86,25 +104,47 @@ const routes = [
           href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi ContourBali! I'd like to book the Full-Day Charter (10 Hours - IDR 1.500K).")}`}
           target="_blank"
           rel="noopener noreferrer"
-          class="block text-center bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold py-2.5 rounded-xl text-sm transition-colors"
+          class="block text-center bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-full text-sm transition-colors"
         >
           Book Full-Day Charter
         </a>
       </div>
     </div>
 
-    <!-- Popular Routes -->
-    <div>
-      <h2 class="text-2xl font-bold text-slate-900 mb-4">Popular Day-Trip Ideas</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <!-- Popular Routes with Photos -->
+    <div class="reveal">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-orange-500">Curated Itineraries</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Popular Day-Trip Ideas</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {routes.map((r) => (
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700">{r.duration}</span>
-            <h3 class="font-bold text-slate-900 mt-1 mb-2">{r.title}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">{r.stops}</p>
+          <div class="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+            <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+              <img
+                src={r.image}
+                alt={r.title}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <div class="p-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-orange-600">{r.duration}</span>
+              <h3 class="font-bold text-slate-900 text-lg mt-1 mb-2">{r.title}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">{r.stops}</p>
+              <a
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Hi ContourBali! I'm interested in the ${r.title} private charter route.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-orange-600 transition-colors"
+              >
+                Ask about this route &rarr;
+              </a>
+            </div>
           </div>
         ))}
       </div>
+      <p class="text-xs text-slate-500 mt-4">*Standard rates apply to South Bali & Ubud areas. Remote destinations (North/East Bali) and larger vehicles (Innova Reborn / HiAce) are quoted separately.</p>
     </div>
   </section>
 </Layout>
